@@ -218,6 +218,59 @@
     }
     .mic-status.granted { color: var(--color-text-success); }
     .mic-status.denied { color: var(--color-text-danger); }
+
+    /* --- Added: header notice + status banner --- */
+    :root {
+      --color-text-warning: #8a4b00;
+      --color-bg-warning: #fff1d6;
+      --color-border-warning: rgba(186,117,23,0.6);
+      --color-bg-danger: #fcebeb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-text-warning: #fac775;
+        --color-bg-warning: #412402;
+        --color-border-warning: rgba(250,199,117,0.5);
+        --color-bg-danger: #3a1414;
+      }
+    }
+    .header { flex-wrap: wrap; gap: 8px; }
+    .header-right { flex-wrap: wrap; justify-content: flex-end; }
+    .countdown-notice.notice-alert {
+      margin-top: 0; white-space: nowrap;
+      font-size: 13px; font-weight: 600;
+      color: var(--color-text-warning);
+      background: var(--color-bg-warning);
+      border: 1px solid var(--color-border-warning);
+    }
+    .status-strip {
+      border-top: none;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-info);
+      font-weight: 500;
+    }
+    .status-strip.recording {
+      color: var(--color-text-danger);
+      background: var(--color-bg-danger);
+      font-weight: 700; font-size: 14px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    /* --- Added: name field --- */
+    .name-field { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+    .name-field label { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .name-field input {
+      font-size: 15px; font-family: var(--font);
+      padding: 10px 12px;
+      color: var(--color-text-primary);
+      background: var(--color-bg-primary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: var(--radius-md);
+    }
+    .name-field input:focus { outline: 2px solid var(--color-border-info); outline-offset: 1px; }
+    .name-field input:disabled { opacity: 0.6; }
+    .name-field input.error { border-color: var(--color-border-danger); }
   </style>
 </head>
 <body>
@@ -231,6 +284,10 @@
       <div class="header-right"></div>
     </div>
     <div class="content">
+      <div class="name-field" style="margin-bottom:28px;">
+        <label for="examinee-name">Enter your name to begin</label>
+        <input type="text" id="examinee-name" placeholder="e.g. Zakk Fair" maxlength="60" autocomplete="off" />
+      </div>
       <div class="page-label">Welcome</div>
       <div class="page-title">Test instructions</div>
       <div class="page-subtitle">Please read the following instructions carefully before beginning the test.</div>
@@ -243,8 +300,8 @@
         <ul>
           <li>You will be asked questions about yourself, your home, work or studies, and other familiar topics.</li>
           <li>Please read each question aloud before giving your answer.</li>
-          <li>You will be given a total of 6 minutes to complete Part 1.</li>
-          <li>If you finish before the 6 minutes are up, please click the Next button to move to the next part.</li>
+          <li>You will be given a total of 5 minutes to complete Part 1.</li>
+          <li>If you finish before the 5 minutes are up, please click the Next button to move to the next part.</li>
         </ul>
       </div>
     </div>
@@ -264,24 +321,32 @@
     <div class="header">
       <span class="header-title">Part 1 — Questions</span>
       <div class="header-right">
+        <div class="countdown-notice notice-alert" id="notice2"><i class="ti ti-microphone"></i> <span id="notice2-text">Recording starts in 5 seconds…</span></div>
         <span class="rec-dot" id="rec2"></span>
-        <span class="timer-badge" id="timer2">6:00</span>
+        <span class="timer-badge" id="timer2">5:00</span>
         <button class="btn-next" onclick="nextFromPart(2, 3)">Next <i class="ti ti-arrow-right"></i></button>
       </div>
     </div>
+    <div class="status-strip" id="status2"><i class="ti ti-clock"></i> Waiting to start recording…</div>
     <div class="content">
       <div class="page-label">Part 1</div>
       <div class="page-title">About you and familiar topics</div>
       <div class="countdown-notice" style="margin-bottom:16px; display:inline-flex;"><i class="ti ti-volume"></i> &nbsp;Please read each question aloud before giving your answer.</div>
+      <div class="question-group-label" style="margin-top:4px;">Topic 1: The Weather</div>
       <ul class="questions-list">
-        <li class="question-item"><div class="question-num">Question 1</div>When do people give gifts or presents in your country? </li>
-        <li class="question-item"><div class="question-num">Question 2</div>Do you ever take a gift when you visit someone in their home?  <span style="color:var(--color-text-tertiary)">[Why/Why not?]</span></li>
-        <li class="question-item"><div class="question-num">Question 3</div>When did you last receive a gift? <span style="color:var(--color-text-tertiary)">[What was it?]</span></li>
-        <li class="question-item"><div class="question-num">Question 4</div>Do you enjoy looking for gifts for people? <span style="color:var(--color-text-tertiary)">[Why/Why not?]</span></li>
+        <li class="question-item"><div class="question-num">Question 1</div>What are the typical seasonal weather conditions in your country?</li>
+        <li class="question-item"><div class="question-num">Question 2</div>How do you think weather can affect people's moods?</li>
+        <li class="question-item"><div class="question-num">Question 3</div>Do you feel weather patterns are changing nowadays?<span style="color:var(--color-text-tertiary)">[Why?]</span></li>
+        <li class="question-item"><div class="question-num">Question 4</div>What do people like to do in your country when it's raining?</li>
       </ul>
-      <div class="countdown-notice" id="notice2"><i class="ti ti-microphone"></i> <span id="notice2-text">Recording starts in 5 seconds…</span></div>
+      <div class="question-group-label">Topic 2: Fruits and Vegetables</div>
+      <ul class="questions-list">
+        <li class="question-item"><div class="question-num">Question 5</div>Do you like fruits and vegetables? <span style="color:var(--color-text-tertiary)">What fruits and vegetables are popular in your country?</span></li>
+        <li class="question-item"><div class="question-num">Question 6</div>Why are fruits and vegetables so good for people? </li>
+        <li class="question-item"><div class="question-num">Question 7</div>How can we get young people to eat more fruits and vegetables? </li>
+        <li class="question-item"><div class="question-num">Question 8</div>Do you think you could ever be a vegetarian? <span style="color:var(--color-text-tertiary)">[Why/Why not?]</span></li>
+      </ul>
     </div>
-    <div class="status-strip" id="status2"><i class="ti ti-clock"></i> Waiting to start recording…</div>
   </div>
 
   <!-- Page 3: Part 2 Instructions -->
@@ -302,7 +367,7 @@
           <li>You will see a task card (cue card) with a specific topic and several prompt questions.</li>
           <li>You have exactly 1 minute to prepare and make notes.</li>
           <li>Please read the cue card aloud before giving your response.</li>
-          <li>This is followed by up to 4 minutes of speaking time.</li>
+          <li>This is followed by up to 2 minutes of speaking time.</li>
         </ul>
       </div>
     </div>
@@ -314,29 +379,29 @@
     <div class="header">
       <span class="header-title">Part 2 — Cue Card</span>
       <div class="header-right">
+        <div class="countdown-notice notice-alert" id="notice4"><i class="ti ti-hourglass"></i> <span id="notice4-text">Preparation time starts in 15 seconds…</span></div>
         <span class="rec-dot" id="rec4"></span>
-        <span class="timer-badge" id="timer4" style="display:none">4:00</span>
+        <span class="timer-badge" id="timer4" style="display:none">2:00</span>
         <span class="timer-badge prep" id="prepbadge4">Prep: 1:00</span>
         <button class="btn-next" onclick="nextFromPart(4, 5)">Next <i class="ti ti-arrow-right"></i></button>
       </div>
     </div>
+    <div class="status-strip" id="status4"><i class="ti ti-clock"></i> Get ready to prepare your notes.</div>
     <div class="content">
       <div class="page-label">Part 2</div>
       <div class="page-title">Task card</div>
       <div class="countdown-notice" style="margin-bottom:16px; display:inline-flex;"><i class="ti ti-volume"></i> &nbsp;Please read the cue card aloud before giving your response.</div>
       <div class="cue-card">
-        <div class="cue-card-title">Describe a restaurant that you enjoyed going to.</div>
+        <div class="cue-card-title">Describe a memorable party that you went to.</div>
         <div class="cue-card-prompt">You should say:</div>
         <ul>
-          <li>Where the restaurant was</li>
-          <li>Why you chose this restaurant</li>
-          <li>What type of food you ate in this restaurant</li>
+          <li>whose party it was</li>
+          <li>when the party was</li>
+          <li>who was at the party</li>
         </ul>
-        <div class="cue-card-explain">And explain why you enjoyed eating in this restaurant.</div>
+        <div class="cue-card-explain">And explain why this party was so memorable.</div>
       </div>
-      <div class="countdown-notice" id="notice4"><i class="ti ti-hourglass"></i> <span id="notice4-text">Preparation time starts in 15 seconds…</span></div>
     </div>
-    <div class="status-strip" id="status4"><i class="ti ti-clock"></i> Get ready to prepare your notes.</div>
   </div>
 
   <!-- Page 5: Part 3 Instructions -->
@@ -356,7 +421,7 @@
         <ul>
           <li>You will be asked a broader range of questions based on the topic you discussed in Part 2.</li>
           <li>Please read each question aloud before giving your answer.</li>
-          <li>You are given a total of 6 minutes to complete this part.</li>
+          <li>You are given a total of 5 minutes to complete this part.</li>
         </ul>
       </div>
     </div>
@@ -368,30 +433,32 @@
     <div class="header">
       <span class="header-title">Part 3 — Discussion</span>
       <div class="header-right">
+        <div class="countdown-notice notice-alert" id="notice6"><i class="ti ti-microphone"></i> <span id="notice6-text">Recording starts in 15 seconds…</span></div>
         <span class="rec-dot" id="rec6"></span>
-        <span class="timer-badge" id="timer6">6:00</span>
+        <span class="timer-badge" id="timer6">5:00</span>
         <button class="btn-next" onclick="nextFromPart(6, 7)">Next <i class="ti ti-arrow-right"></i></button>
       </div>
     </div>
+    <div class="status-strip" id="status6"><i class="ti ti-clock"></i> Waiting to start recording…</div>
     <div class="content">
       <div class="page-label">Part 3</div>
       <div class="page-title">Discussion questions</div>
       <div class="countdown-notice" style="margin-bottom:16px; display:inline-flex;"><i class="ti ti-volume"></i> &nbsp;Please read each question aloud before giving your answer.</div>
-      <div class="question-group-label">Restaurants</div>
+      <div class="question-group-label">Celebrations</div>
       <ul class="questions-list">
-        <li class="question-item"><div class="question-num">Question 1</div>Why do you think people go to restaurants when they want to celebrate something?</li>
-        <li class="question-item"><div class="question-num">Question 2</div>Which are more popular in your country: fast food restaurants or traditional restaurants? Why do you think that is?</li>
-        <li class="question-item"><div class="question-num">Question 3</div>Some people say that food in an expensive restaurant is always better than food in a cheap restaurant-would you agree?</li>
+        <li class="question-item"><div class="question-num">Question 1</div>What events in your country are celebrated by holding a party?</li>
+        <li class="question-item"><div class="question-num">Question 2</div>What is a polite way of refusing a party invitation? </li>
+        <li class="question-item"><div class="question-num">Question 3</div>What kinds of decisions and considerations are needed when planning a party?</li>
+        <li class="question-item"><div class="question-num">Question 4</div>What are the characteristics of a good host and hostess at a party?</li>
       </ul>
-      <div class="question-group-label">Producing food</div>
+      <div class="question-group-label">Parties and Alcohol</div>
       <ul class="questions-list">
-        <li class="question-item"><div class="question-num">Question 4</div>Do you think there will be a greater choice of food available in shops in the future, or will there be less choice?</li>
-        <li class="question-item"><div class="question-num">Question 5</div>What effects has modern technology had on the way food is produced?</li>
-        <li class="question-item"><div class="question-num">Question 6</div>How important is it for a country to be able to grow all the food it needs, without importing any from other countries?</li>
+        <li class="question-item"><div class="question-num">Question 5</div>What is the viewpoint about people drinking alcohol at a party?</li>
+        <li class="question-item"><div class="question-num">Question 6</div>How should the police deal with people who get out of control at parties because of alcohol?</li>
+        <li class="question-item"><div class="question-num">Question 7</div>How do you think attitudes to alcohol have changed in your country over the last 30 years?</li>
+        <li class="question-item"><div class="question-num">Question 8</div>What can be done to stop young people abusing alcohol?</li>
       </ul>
-      <div class="countdown-notice" id="notice6"><i class="ti ti-microphone"></i> <span id="notice6-text">Recording starts in 15 seconds…</span></div>
     </div>
-    <div class="status-strip" id="status6"><i class="ti ti-clock"></i> Waiting to start recording…</div>
   </div>
 
   <!-- Page 7: Completion -->
@@ -404,7 +471,7 @@
     <div class="congrats-wrap">
       <i class="ti ti-circle-check congrats-icon"></i>
       <div class="congrats-title">Well done! You've completed the speaking test.</div>
-      <div class="congrats-body">All three parts are now finished. You may now leave the cubicle. Please download your recordings below and rename each file using the format:<br><br><strong style="color:var(--color-text-primary)">"Teacher Name - Part 1"</strong><br><span style="font-size:13px">e.g. Brendo - Part 1, Brendo - Part 2, Brendo - Part 3</span></div>
+      <div class="congrats-body">All three parts are now finished. You may now leave the cubicle. Please download your recordings below. Each file will be saved with your name, for example:<br><br><strong style="color:var(--color-text-primary)" id="file-example">Name - Part 1</strong></div>
       <div class="downloads-section">
         <div class="downloads-label">Your recordings</div>
         <div class="download-item">
@@ -432,10 +499,27 @@
   let savedBlobs = {};
   let allTimers = {};
   let micStream = null;
+  let examineeName = '';
+  const partLabels = { 2: 'Part 1', 4: 'Part 2', 6: 'Part 3' };
+
+  function safeName() {
+    return examineeName.replace(/[\\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+  }
 
   async function requestMicAndStart() {
     const btn = document.getElementById('btn-start');
     const status = document.getElementById('mic-status');
+    const nameInput = document.getElementById('examinee-name');
+    examineeName = nameInput.value;
+    if (!safeName()) {
+      nameInput.classList.add('error');
+      nameInput.focus();
+      status.className = 'mic-status denied';
+      status.innerHTML = '<i class="ti ti-circle-x"></i> Please enter your name before starting the test.';
+      return;
+    }
+    nameInput.classList.remove('error');
+    nameInput.disabled = true;
     btn.disabled = true;
     status.innerHTML = '<i class="ti ti-loader"></i> Requesting microphone access…';
     try {
@@ -445,6 +529,7 @@
       setTimeout(() => goToPage(2), 800);
     } catch (e) {
       btn.disabled = false;
+      nameInput.disabled = false;
       status.className = 'mic-status denied';
       status.innerHTML = '<i class="ti ti-circle-x"></i> Microphone access denied. Please allow microphone access in your browser settings and try again.';
     }
@@ -472,7 +557,15 @@
     if (n === 2) setupPage2();
     if (n === 4) setupPage4();
     if (n === 6) setupPage6();
+    if (n === 7) {
+      const ex = document.getElementById('file-example');
+      if (ex) ex.textContent = safeName() + ' - Part 1';
+    }
   }
+
+  document.getElementById('examinee-name').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') requestMicAndStart();
+  });
 
   function nextFromPart(from, to) {
     clearTimers(from);
@@ -498,6 +591,7 @@
         const dlEl = document.getElementById('dl-' + page);
         if (dlEl) {
           dlEl.href = URL.createObjectURL(blob);
+          dlEl.download = safeName() + ' - ' + partLabels[page] + '.webm';
           dlEl.classList.remove('unavailable');
         }
       };
@@ -542,12 +636,12 @@
         clearInterval(cdIv);
         noticeEl.style.display = 'none';
         recDot.classList.add('visible');
-        statusEl.innerHTML = '<i class="ti ti-microphone"></i> Recording in progress…';
+        statusEl.className = 'status-strip recording'; statusEl.innerHTML = '<i class="ti ti-microphone"></i> Recording in progress…';
         startRecording(2).then(mr => {
-          if (!mr) { statusEl.innerHTML = '<i class="ti ti-microphone-off"></i> Microphone access denied.'; recDot.classList.remove('visible'); return; }
-          runTimer(2, timerEl, 6 * 60, () => {
+          if (!mr) { statusEl.className = 'status-strip'; statusEl.innerHTML = '<i class="ti ti-microphone-off"></i> Microphone access denied.'; recDot.classList.remove('visible'); return; }
+          runTimer(2, timerEl, 5 * 60, () => {
             stopRecording(2);
-            statusEl.innerHTML = '<i class="ti ti-check"></i> Recording complete.';
+            statusEl.className = 'status-strip'; statusEl.innerHTML = '<i class="ti ti-check"></i> Recording complete.';
           });
         });
       }
@@ -581,12 +675,12 @@
             prepBadge.style.display = 'none';
             timerEl.style.display = '';
             recDot.classList.add('visible');
-            statusEl.innerHTML = '<i class="ti ti-microphone"></i> Now speaking — recording in progress…';
+            statusEl.className = 'status-strip recording'; statusEl.innerHTML = '<i class="ti ti-microphone"></i> Now speaking — recording in progress…';
             startRecording(4).then(mr => {
-              if (!mr) { statusEl.innerHTML = '<i class="ti ti-microphone-off"></i> Microphone access denied.'; recDot.classList.remove('visible'); return; }
-              runTimer(4, timerEl, 4 * 60, () => {
+              if (!mr) { statusEl.className = 'status-strip'; statusEl.innerHTML = '<i class="ti ti-microphone-off"></i> Microphone access denied.'; recDot.classList.remove('visible'); return; }
+              runTimer(4, timerEl, 2 * 60, () => {
                 stopRecording(4);
-                statusEl.innerHTML = '<i class="ti ti-check"></i> Recording complete.';
+                statusEl.className = 'status-strip'; statusEl.innerHTML = '<i class="ti ti-check"></i> Recording complete.';
               });
             });
           }
@@ -611,12 +705,12 @@
         clearInterval(cdIv);
         noticeEl.style.display = 'none';
         recDot.classList.add('visible');
-        statusEl.innerHTML = '<i class="ti ti-microphone"></i> Recording in progress…';
+        statusEl.className = 'status-strip recording'; statusEl.innerHTML = '<i class="ti ti-microphone"></i> Recording in progress…';
         startRecording(6).then(mr => {
-          if (!mr) { statusEl.innerHTML = '<i class="ti ti-microphone-off"></i> Microphone access denied.'; recDot.classList.remove('visible'); return; }
-          runTimer(6, timerEl, 6 * 60, () => {
+          if (!mr) { statusEl.className = 'status-strip'; statusEl.innerHTML = '<i class="ti ti-microphone-off"></i> Microphone access denied.'; recDot.classList.remove('visible'); return; }
+          runTimer(6, timerEl, 5 * 60, () => {
             stopRecording(6);
-            statusEl.innerHTML = '<i class="ti ti-check"></i> Recording complete.';
+            statusEl.className = 'status-strip'; statusEl.innerHTML = '<i class="ti ti-check"></i> Recording complete.';
           });
         });
       }
